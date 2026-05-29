@@ -1,5 +1,6 @@
 // Tapete principal de Tapete Virtual
 import { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import useGameStore from '../store/useGameStore';
 import CardImage from '../components/game/CardImage';
 import CardMenu from '../components/game/CardMenu';
@@ -164,7 +165,8 @@ function HandPanel({ hand, playerId, onCardZoom }) {
 
 // ── Página principal ─────────────────────────────────────────────────────────
 export default function GamePage() {
-  const { players, myId, tapete, canUndo, undo, setTapete, drawCard, untapAll } = useGameStore();
+  const { players, myId, tapete, format, roomCode, canUndo, undo, setTapete, drawCard, untapAll } = useGameStore();
+  const navigate = useNavigate();
 
   const [zoomedCard, setZoomedCard] = useState(null);
   const [menuCard, setMenuCard] = useState(null);   // { card, playerId }
@@ -176,6 +178,10 @@ export default function GamePage() {
   const tapeteConfig = TAPETES.find(t => t.id === tapete) ?? TAPETES[0];
   const me = players.find(p => p.id === myId);
   const opponents = players.filter(p => p.id !== myId);
+
+  const formatLabel = {
+    commander: 'Commander', modern: 'Modern', standard: 'Standard', custom: 'Personalizado',
+  }[format] ?? 'Commander';
 
   // Cerrar menú al hacer clic fuera
   useEffect(() => {
@@ -208,8 +214,17 @@ export default function GamePage() {
       {/* ── Barra superior ────────────────────────────────────────────────── */}
       <header className="flex items-center justify-between px-4 py-2 bg-black/50 border-b border-white/10 flex-shrink-0">
         <div className="flex items-center gap-3">
+          <button
+            onClick={() => navigate('/')}
+            className="text-gray-600 hover:text-gray-300 text-xs"
+            title="Volver al inicio"
+          >
+            ←
+          </button>
           <span className="font-bold text-sm text-white">Tapete Virtual</span>
-          <span className="text-gray-500 text-xs">· Sala Demo</span>
+          <span className="text-gray-500 text-xs">
+            · {formatLabel}{roomCode ? ` · ${roomCode}` : ' · Demo'}
+          </span>
         </div>
 
         <div className="flex items-center gap-2">
