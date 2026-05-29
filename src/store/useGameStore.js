@@ -141,11 +141,11 @@ const initialPlayers = [
 const useGameStore = create((set, get) => ({
   myId: 'javi',
   players: initialPlayers,
-  // historial: [{ playerId, action, snapshot }]
   history: [],
-  // log: [{ id, playerId, playerName, text, ts }]
   log: [],
-  tapete: 'green', // 'green' | 'stone' | 'blue' | 'red'
+  tapete: 'green',   // 'green' | 'stone' | 'blue' | 'red'
+  format: 'commander',
+  roomCode: '',
 
   // ── Utilidades internas ──────────────────────────────────────────────────
   _snapshot() {
@@ -199,9 +199,9 @@ const useGameStore = create((set, get) => ({
     set({ tapete: theme });
   },
 
-  // ── Inicializar juego ─────────────────────────────────────────────────────
-  initGame(players, myId) {
-    set({ players, myId, history: [], log: [] });
+  // ── Inicializar juego (desde LobbyPage con datos reales) ─────────────────
+  initGame({ players, myId, format = 'commander', roomCode = '' }) {
+    set({ players, myId, history: [], log: [], format, roomCode });
   },
 
   // ── Vida ──────────────────────────────────────────────────────────────────
